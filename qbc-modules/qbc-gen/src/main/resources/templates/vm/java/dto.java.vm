@@ -1,0 +1,24 @@
+package ${packageName}.dto;
+
+import io.swagger.v3.oas.annotations.media.Schema;
+import lombok.Data;
+
+#foreach($import in $importTypes)
+import ${import};
+#end
+
+/**
+ * ${tableComment}DTO
+ */
+@Data
+@Schema(description = "${tableComment}请求")
+public class ${className}DTO {
+
+#foreach($column in $columns)
+#if(!$column.pk)
+    @Schema(description = "${column.columnComment}")
+    private ${column.javaType} ${column.javaField};
+
+#end
+#end
+}

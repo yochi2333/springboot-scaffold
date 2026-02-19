@@ -1,0 +1,4 @@
+springdoc:
+  info:
+    title: 认证中心 API
+    description: 认证中心接口文档

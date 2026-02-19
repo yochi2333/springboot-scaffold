@@ -1,0 +1,26 @@
+package ${packageName}.controller;
+
+import ${packageName}.common.result.R;
+import ${packageName}.service.${className}Service;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.annotation.Resource;
+import org.springframework.web.bind.annotation.*;
+
+/**
+ * ${tableComment}控制器
+ */
+@RestController
+@RequestMapping("/${classNameLower}")
+@Tag(name = "${tableComment}")
+public class ${className}Controller {
+
+    @Resource
+    private ${className}Service ${classNameLower}Service;
+
+    @GetMapping("/{id}")
+    @Operation(summary = "查询${tableComment}详情")
+    public R<${className}> detail(@PathVariable Long id) {
+        return R.ok(${classNameLower}Service.getById(id));
+    }
+}

@@ -1,0 +1,34 @@
+package ${packageName}.entity;
+
+import com.baomidou.mybatisplus.annotation.*;
+import lombok.Data;
+
+import java.io.Serial;
+import java.io.Serializable;
+#foreach($import in $importTypes)
+import ${import};
+#end
+
+/**
+ * ${tableComment}实体
+ */
+@Data
+@TableName("${tableName}")
+public class ${className} implements Serializable {
+
+    @Serial
+    private static final long serialVersionUID = 1L;
+
+#foreach($column in $columns)
+#if($column.pk)
+    /** ${column.columnComment} */
+    @TableId(type = IdType.ASSIGN_ID)
+    private ${column.javaType} ${column.javaField};
+
+#else
+    /** ${column.columnComment} */
+    private ${column.javaType} ${column.javaField};
+
+#end
+#end
+}

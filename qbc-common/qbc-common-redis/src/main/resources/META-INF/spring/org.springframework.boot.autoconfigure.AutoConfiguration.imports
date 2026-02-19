@@ -1,0 +1,2 @@
+com.quickboot.common.redis.config.RedisConfig
+com.quickboot.common.redis.service.RedisService

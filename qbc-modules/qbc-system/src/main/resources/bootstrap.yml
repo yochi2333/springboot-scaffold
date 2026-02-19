@@ -1,0 +1,26 @@
+server:
+  port: 9201
+
+spring:
+  application:
+    name: qbc-system
+  cloud:
+    nacos:
+      discovery:
+        server-addr: localhost:8848
+      config:
+        server-addr: localhost:8848
+        file-extension: yml
+        shared-configs:
+          - data-id: application-common.yml
+            group: DEFAULT_GROUP
+            refresh: true
+
+mybatis-plus:
+  mapper-locations: classpath*:/mapper/**/*.xml
+  type-aliases-package: com.quickboot.system.entity
+
+springdoc:
+  info:
+    title: 系统管理服务 API
+    description: 系统管理服务接口文档

@@ -1,0 +1,25 @@
+server:
+  port: 9202
+
+spring:
+  application:
+    name: qbc-gen
+  cloud:
+    nacos:
+      discovery:
+        server-addr: localhost:8848
+      config:
+        server-addr: localhost:8848
+        file-extension: yml
+        shared-configs:
+          - data-id: application-common.yml
+            group: DEFAULT_GROUP
+            refresh: true
+
+mybatis-plus:
+  mapper-locations: classpath*:/mapper/**/*.xml
+
+springdoc:
+  info:
+    title: 代码生成服务 API
+    description: 代码生成服务接口文档

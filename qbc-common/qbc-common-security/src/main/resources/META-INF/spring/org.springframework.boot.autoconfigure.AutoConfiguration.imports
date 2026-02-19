@@ -1,0 +1,5 @@
+com.quickboot.common.security.config.SecurityConfig
+com.quickboot.common.security.config.FeignConfig
+com.quickboot.common.security.service.StpInterfaceImpl
+com.quickboot.common.security.handler.SaTokenExceptionHandler
+com.quickboot.common.security.aspect.RateLimitAspect

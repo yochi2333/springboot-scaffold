@@ -1,0 +1,42 @@
+server:
+  port: 9204
+
+spring:
+  application:
+    name: qbc-file
+  cloud:
+    nacos:
+      discovery:
+        server-addr: localhost:8848
+      config:
+        server-addr: localhost:8848
+        file-extension: yml
+        shared-configs:
+          - data-id: application-common.yml
+            group: DEFAULT_GROUP
+            refresh: true
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 50MB
+
+mybatis-plus:
+  mapper-locations: classpath*:/mapper/**/*.xml
+  type-aliases-package: com.quickboot.file.entity
+
+springdoc:
+  info:
+    title: 文件服务 API
+    description: 文件服务接口文档
+
+# 文件存储配置
+file:
+  storage: local
+  local:
+    path: ./upload
+    domain: http://localhost:9204
+  minio:
+    endpoint: http://localhost:9000
+    access-key: minioadmin
+    secret-key: minioadmin
+    bucket: quickboot

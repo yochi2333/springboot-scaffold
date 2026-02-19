@@ -1,0 +1,18 @@
+package ${packageName}.convert;
+
+import ${packageName}.entity.${className};
+import ${packageName}.vo.${className}VO;
+import org.mapstruct.Mapper;
+
+import java.util.List;
+
+/**
+ * ${tableComment}对象转换器
+ */
+@Mapper(componentModel = "spring")
+public interface ${className}Convert {
+
+    ${className}VO toVO(${className} entity);
+
+    List<${className}VO> toVOList(List<${className}> entities);
+}

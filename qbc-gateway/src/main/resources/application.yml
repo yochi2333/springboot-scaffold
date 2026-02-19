@@ -1,0 +1,51 @@
+spring:
+  cloud:
+    gateway:
+      routes:
+        - id: qbc-auth
+          uri: lb://qbc-auth
+          predicates:
+            - Path=/auth/**
+
+        - id: qbc-system
+          uri: lb://qbc-system
+          predicates:
+            - Path=/sys/**,/inner/**
+
+        - id: qbc-gen
+          uri: lb://qbc-gen
+          predicates:
+            - Path=/tool/**
+
+        - id: qbc-monitor
+          uri: lb://qbc-monitor
+          predicates:
+            - Path=/monitor/**
+
+        - id: qbc-file
+          uri: lb://qbc-file
+          predicates:
+            - Path=/file/**
+
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      database: 0
+      lettuce:
+        pool:
+          max-active: 8
+          max-idle: 8
+          min-idle: 0
+          max-wait: -1ms
+
+# SA-Token 配置 (与各服务保持一致)
+sa-token:
+  token-name: satoken
+  timeout: 86400
+  active-timeout: 1800
+  is-concurrent: true
+  is-share: true
+  token-style: uuid
+  is-log: false
+  is-read-cookie: false

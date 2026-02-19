@@ -1,0 +1,33 @@
+# Compiled class files
+target/
+
+# IDE
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+.settings/
+.project
+.classpath
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Maven
+*.jar
+*.war
+*.ear
+dependency-reduced-pom.xml
+
+# Logs
+*.log
+logs/
+
+# Upload files
+upload/
+
+# Environment
+.env
+*.env.local

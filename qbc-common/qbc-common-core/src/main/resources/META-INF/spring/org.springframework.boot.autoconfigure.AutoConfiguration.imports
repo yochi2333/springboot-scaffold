@@ -1,0 +1,3 @@
+com.quickboot.common.core.config.JacksonConfig
+com.quickboot.common.core.config.AsyncConfig
+com.quickboot.common.core.exception.GlobalExceptionHandler
